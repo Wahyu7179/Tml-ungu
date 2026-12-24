@@ -1,1 +1,47 @@
-
+name: APK Ungu
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: FireworkSky/tML-Pocket-Launcher
+          ref: v0.1.15.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Pasang tema ungu
+        run: echo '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' | base64 -d | tar xzf -
+      - name: Buat tampilan
+        working-directory: ui/launcher
+        run: |
+          npm ci
+          npm run build
+          rm -f dist/preview.html
+          find dist -name '*.map' -delete
+      - name: Tukar tampilan di APK resmi
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.1.15.1 -R FireworkSky/tML-Pocket-Launcher -p '*.apk' -D apk
+          APK=$(ls apk/*.apk | grep -i arm64 | head -1 || true)
+          [ -n "$APK" ] || APK=$(ls apk/*.apk | head -1)
+          cp "$APK" mod.apk
+          zip -q -d mod.apk 'assets/ui/*' 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.EC' 'META-INF/*.MF'
+          mkdir -p stage/assets/ui
+          cp -r ui/launcher/dist/. stage/assets/ui/
+          (cd stage && zip -q -r ../mod.apk assets)
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/zipalign -p -f 4 mod.apk aligned.apk
+          keytool -genkeypair -keystore k.jks -storepass android123 -keypass android123 -alias k -keyalg RSA -keysize 2048 -validity 10000 -dname CN=mod
+          $BT/apksigner sign --ks k.jks --ks-pass pass:android123 --out tml-ungu.apk aligned.apk
+          $BT/apksigner verify tml-ungu.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tml-ungu
+          path: tml-ungu.apk
